@@ -7,9 +7,133 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>This is a customized copyright.</copyright>
-    <lastBuildDate>Mon, 01 Dec 2025 01:42:36 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:15:47 -0800</lastBuildDate>
     
         <atom:link href="http://allenhsm.github.io/index.xml" rel="self" type="application/rss+xml" />
+    
+    
+    
+        <item>
+        <title>Virtualization</title>
+        <link>http://allenhsm.github.io/tech/cloud_infra_basics/virtualization/</link>
+        <pubDate>Sat, 22 Nov 2025 21:01:07 -0500</pubDate>
+        
+        <guid>http://allenhsm.github.io/tech/cloud_infra_basics/virtualization/</guid>
+        <description>Allen&#39;s Blog http://allenhsm.github.io/tech/cloud_infra_basics/virtualization/ -&lt;h1 id=&#34;virtualization&#34;&gt;&lt;strong&gt;Virtualization&lt;/strong&gt;&lt;/h1&gt;
+&lt;p&gt;to create independent execution environment, leveraging the abstract form of the hardware capability.&lt;/p&gt;
+&lt;h2 id=&#34;more-defi-of-virtualization&#34;&gt;&lt;strong&gt;More Defi of Virtualization&lt;/strong&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;abstracts the hardware of computing infrastructure into several different execution environments.
+&lt;ul&gt;
+&lt;li&gt;Creates the illusion that each separate environment is running on its &lt;strong&gt;own private computing infrastructure&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Makes servers, workstations, storage, network, and other systems &lt;strong&gt;independent of the physical hardware&lt;/strong&gt; layer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;It is the fundamental technology for cloud infrastructure.
+&lt;ul&gt;
+&lt;li&gt;Virtual resources can be started and stooped easily and quickly on demand.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;related-concepts&#34;&gt;&lt;strong&gt;Related concepts&lt;/strong&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;virtual machine (VM)&lt;/strong&gt;: an instance of a virtualized computing environment that behaves like a separate computer with its own OS, CPU, memory, storage, and network interfaces. A visual representation of a physical machine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;hypervisor&lt;/strong&gt; or &lt;strong&gt;Virtual machine monitor&lt;/strong&gt;: A process that separates a computer’s operating system and applications from the underlying physical hardware.
+&lt;ul&gt;
+&lt;li&gt;Hypervisor monitors and manages running virtual machines.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;host machine&lt;/strong&gt;: the physical machine on which the virtual machine runs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;guest machine&lt;/strong&gt;: the virtual machine that runs on the host machine.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;virtualization-types&#34;&gt;&lt;strong&gt;Virtualization types&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;The most important three types of virtualization:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Network: the process of combining hardware and software network resources and network functionality into a single, software-based administrative entity, a virtual network
+&lt;ul&gt;
+&lt;li&gt;Internal network virtualization: software switch, software router, software defined network(SDN)&lt;/li&gt;
+&lt;li&gt;external network virtualization: VLAN, VXLAN&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server&lt;/strong&gt;: Full, partial, para (most popular on cloud)&lt;/li&gt;
+&lt;li&gt;Storage: block-level, file-level
+&lt;ul&gt;
+&lt;li&gt;pools physical storage from multiple network storage mediums to enable a single logical sotrage pool that is managed from a central console&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;virtualization-in-practice&#34;&gt;&lt;strong&gt;Virtualization in Practice&lt;/strong&gt;&lt;/h2&gt;
+&lt;h3 id=&#34;traditional-server-concept&#34;&gt;&lt;strong&gt;Traditional server concept&lt;/strong&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Servers are viewed as an &lt;strong&gt;integral&lt;/strong&gt; computing unit that each unit includes the hardware, OS, storage, and related apps.&lt;/li&gt;
+&lt;li&gt;Servers are often identified and referred to by their &lt;strong&gt;functions&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;File server, web server, database server, exchange server, etc.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;When current server is overloaded, we need to add more physical servers to share the load.&lt;/li&gt;
+&lt;li&gt;In the pic below, which is a traditional server infrastructure, server is the combination of hardware and software(软硬件互相绑定)
+&lt;figure class=&#34;img-center&#34;&gt;&lt;img src=&#34;http://allenhsm.github.io/images/cloudInfraBasics/traditional_server_failure.png&#34;
+         alt=&#34;traditional server failure&#34; width=&#34;40%&#34;/&gt;
+&lt;/figure&gt;
+&lt;/li&gt;
+&lt;li&gt;Disadvantages:
+&lt;ul&gt;
+&lt;li&gt;Maintenance cost is high: acquisition and hardware repair cost&lt;/li&gt;
+&lt;li&gt;Replication is challenging: redundancy is costly and difficult to implement&lt;/li&gt;
+&lt;li&gt;Scalability is limited: physical resources are limited&lt;/li&gt;
+&lt;li&gt;Highly vulnerable to hardware failure: single point of failure&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Often: Resource utilization is low&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;virtual-server-infrastructure&#34;&gt;&lt;strong&gt;Virtual server infrastructure&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Server sprawl&lt;/strong&gt; happens especially for on-promise and is the most threat for traditional server. To avoid this, we do virtualization.
+The difference with traditional server infrastructure is that here the server is decoupled from the hardware. We add a new layer between {app, OS, storage} and hardware, which is the virtualization(&lt;strong&gt;hypervisor&lt;/strong&gt;) layer.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Server virtualization enable server Consolidation and Containment
+&lt;ul&gt;
+&lt;li&gt;Eliminating “&lt;strong&gt;server sprawl&lt;/strong&gt;” via deployment of systems as “virtual machines” that can run safely and move transparently across shared hardware&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;A virtual server can be serviced by one or more hosts, and one host may house more than one virtual server.
+&lt;ul&gt;
+&lt;li&gt;This results in increased server utilization rates: from 5-15%, for traditional servers, to 60-80%&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Virtual servers can still be referred to by their &lt;strong&gt;function&lt;/strong&gt; i.e., email server, database server, etc.&lt;/li&gt;
+&lt;li&gt;If the environment is built correctly, virtual servers will &lt;strong&gt;not be affected by the loss of a host&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Hosts may be removed and introduced almost at anytime to accommodate maintenance.&lt;/li&gt;
+&lt;li&gt;Virtual servers can be scaled up and down easily.&lt;/li&gt;
+&lt;li&gt;Server &lt;strong&gt;“cloning”&lt;/strong&gt; can be easily achieved
+&lt;ul&gt;
+&lt;li&gt;Multiple, identical virtual servers can be easily created based on server templates&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Virtual servers can be migrated from host to host dynamically, as needed.
+&lt;figure class=&#34;img-center&#34;&gt;&lt;img src=&#34;http://allenhsm.github.io/images/cloudInfraBasics/virtualization_structure.png&#34;
+         alt=&#34;virtualization structure&#34; width=&#34;50%&#34;/&gt;
+&lt;/figure&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;virtualization-advantages&#34;&gt;&lt;strong&gt;Virtualization advantages&lt;/strong&gt;&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource optimization&lt;/strong&gt; that would result in reducing hardware, power and space requirement.&lt;/li&gt;
+&lt;li&gt;Virtualization allows for the &lt;strong&gt;quick deployment, migration, and replication of VMs&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Support for &lt;strong&gt;Legacy Systems&lt;/strong&gt;: Virtualization allows legacy applications to run in a modern cloud environment without requiring significant changes to the underlying infrastructure&lt;/li&gt;
+&lt;li&gt;Better &lt;strong&gt;automation&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;hypervisors&#34;&gt;&lt;strong&gt;Hypervisors&lt;/strong&gt;&lt;/h3&gt;
+&lt;figure class=&#34;img-center&#34;&gt;&lt;img src=&#34;http://allenhsm.github.io/images/cloudInfraBasics/types_of_hypervisor.png&#34;
+         alt=&#34;two types of hypervisor&#34; width=&#34;60%&#34;/&gt;
+&lt;/figure&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Type 1 native hypervisor(bare-metal): runs directly on the host&amp;rsquo;s hardware to control the hardware and to manage guest operating systems. Examples: VMware ESXi, Microsoft Hyper-V, Xen&lt;/li&gt;
+&lt;li&gt;Type 2 hosted hypervisor: runs as an application on a conventional operating system and supports virtual machines running as individual processes. Examples: VMware Workstation, Oracle VirtualBox, QEMU, JVM, UTM&lt;/li&gt;
+&lt;/ul&gt;
+- http://allenhsm.github.io/tech/cloud_infra_basics/virtualization/ - This is a customized copyright.</description>
+        </item>
     
     
     
@@ -641,43 +765,6 @@ The  following picture is the collapse of a building that housed several clothin
 &lt;h2 id=&#34;尾声&#34;&gt;尾声&lt;/h2&gt;
 &lt;p&gt;写到这里，Merida之旅基本结束，即将回到起点：墨西哥城(CDMX)。如果还有话可说，过几天再写一个转机墨西哥城的番外篇。&lt;/p&gt;
 - http://allenhsm.github.io/posts/journals/chichen-itza/ - This is a customized copyright.</description>
-        </item>
-    
-    
-    
-        <item>
-        <title>Tour Mexico: Cancun &amp; Tulum, Yucatan Peninsula</title>
-        <link>http://allenhsm.github.io/posts/journals/mexico/</link>
-        <pubDate>Sat, 26 Aug 2023 17:00:20 +0800</pubDate>
-        
-        <guid>http://allenhsm.github.io/posts/journals/mexico/</guid>
-        <description>Allen&#39;s Blog http://allenhsm.github.io/posts/journals/mexico/ -&lt;h1 id=&#34;exploring-yucatan-peninsula---tulum&#34;&gt;Exploring Yucatan Peninsula - Tulum&lt;/h1&gt;
-&lt;!-- raw HTML omitted --&gt;
-&lt;!-- raw HTML omitted --&gt;
-&lt;h2 id=&#34;引子&#34;&gt;引子&lt;/h2&gt;
-&lt;p&gt;尤卡坦半岛是静谧的，棕榈环绕，碧波拍岸，白浪洗刷了人的痕迹；尤卡坦半岛是深邃的，巨大的金字塔是玛雅人残存的辉煌；尤卡坦半岛是热情的，人们的眼里并没有千年文明留下的内敛与忧伤，处处透着似火热情与欢脱。&lt;/p&gt;
-&lt;h2 id=&#34;初抵尤卡坦&#34;&gt;初抵尤卡坦&lt;/h2&gt;
-&lt;p&gt;这是我真正意义第一次出国旅行。
-在我看来，旅行团是对当地文化的一种侮辱，而我第一次去美国时就是跟团游，再去美国就是带着各种任务了，而非轻装上阵的旅行。墨西哥之行是我自己计划的，为了洗脱疲惫，第一站选在了Cancun，想要体验一下这“世界级度假胜地”的全包酒店。&lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Day1.jpeg&#34; alt=&#34;Cancun Day1&#34;&gt;
-落地我们便傻了眼：从lax坐飞机去cdmx的几乎全是拉丁裔，而坎昆机场比美国还美国，放眼望去一片白，好家伙，这还在美国呢。果然，当地物价也是量身定做，美国人一定能感受到家一般的亲切。好在全包酒店和养猪区别不大，吃了睡睡了吃，在酒店躺了两天，权当养精蓄锐。&lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Cancun_hotel.jpeg&#34; alt=&#34;Cancun hotel&#34;&gt;&lt;/p&gt;
-&lt;h2 id=&#34;第二站tulum&#34;&gt;第二站：Tulum&lt;/h2&gt;
-&lt;p&gt;23号中午，在兑了些比索后，我们一行五人驱车前往Tulum。傍晚时分，终于抵达。辘辘饥肠不允许我们再作挑选，去了一家民宿老板推荐的餐馆。
-&lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum_cocktail.jpeg&#34; alt=&#34;Cocktail&#34;&gt;    环境很原始，价格很美式，菜式无甚可说，亮眼的是这杯鸡尾酒，虽然记不起来基酒，但火燎过的香料的灼烧气息与酒体的清新果味达到了一种奇妙的和谐，焦火味又被清凉的黄瓜片吸收，刚柔并济。说到Tulum，我总会记起这杯酒。&lt;/p&gt;
-&lt;h3 id=&#34;tulum-ruins&#34;&gt;Tulum Ruins&lt;/h3&gt;
-&lt;p&gt;第二天一早的早饭也是被美国人包围着吃完的，味道平平。饭后直奔Tulum本地最大的玛雅遗迹：Tulum Ruins. &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum_Ruins_1.jpeg&#34; alt=&#34;Tulum Ruins 1&#34;&gt;  &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum_Ruins_2.jpeg&#34; alt=&#34;Tulum Ruins 2&#34;&gt;
-这座大西洋边的海角上散落着一二十座小小的神庙，大门正上方内嵌着神的符号：一张人脸处在中间，双腿从两耳上方伸出，呈左右对称L形踩在天花板上。据考证，Tulum是13-15世纪玛雅人建造、生活的最后一个大城市，而这片神殿便是用来祭祀&lt;em&gt;the Great Descending God&lt;/em&gt;，正是门梁上雕刻的符号。同时，Tulum也是一座墨西哥乃至中美洲的商贸中心，尤其是黑曜石贸易。&lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum_Ruins_Logo.jpeg&#34; alt=&#34;Tulum Ruins 2&#34;&gt; 漫步在遗迹之间，百年前熙攘的商贸船队、原始而庄严盛大的祭祀已经无从想象，耳边只剩下大海的脉搏，往复不息地宣告着她的伟力。正是：“山圍故國周遭在，潮打空城寂寞回”。&lt;/p&gt;
-&lt;p&gt;离开遗迹后，我们沿着小路下到沙滩。沙滩从神庙脚下一路延伸至远处，游玩的不过几十号人，说是“私人海滩”也不为过。千百年未被人类过分打扰的沙子已被海水洗筛得细如盐粉，夹杂着海里的植物与贝类，光脚踩着凉凉的，很慰贴，很舒服。吹饱了海风，我们又沿着沙滩往回走，一只独脚的海鸟证明了大自然并非这片土地的唯一主宰：远远看去它和同类并无二致，稳当当地站着，不时扑扇一下翅膀；走近了才看出竟是独脚，迎风而立。个体的生命固然短暂，但无数族群亦如海浪，前赴后继，生生不息。他扑扇着翅膀，一下又一下，比海浪更剧烈，更真切地拍打着我的心。&lt;code&gt;Respect&lt;/code&gt; &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum_%E7%8B%AC%E8%84%9A.jpeg&#34; alt=&#34;Tulum bird&#34;&gt;&lt;/p&gt;
-&lt;p&gt;这晚我们有了充足的时间挑选餐馆，从推荐列表中我一眼相中一家神似广东大排档的餐馆。装修华丽，菜式精美的餐馆无非是为了让美国游客从各个方面感到“宾至如归”（包括价格），而我们的初衷是体验墨西哥风情，那就应该深入当地寻常生活中，找最有生活气息的餐馆，这样的餐馆自然不会以摆盘、装修、氛围为重，吃是唯一的核心，是这家餐馆的”独脚“。一到店门口，看见几个本地中年人穿着大背心，踩着拖鞋，我心中暗喜：来对地方了。打开菜单，满目西语，物美不好说，但确实价廉。大家点了必吃的Ceviche，我点的是烤鱼。鱼本身新鲜极了，表面淋着调过味的蒜、虾一起爆的油，蒜香与虾的鲜香交织在一起。同行人还点了蒜香大虾、蒸龙虾，味皆美，不虚此行。 &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum-Ceviche.jpeg&#34; alt=&#34;ceviche&#34;&gt;  &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum-Grilled_fish.jpeg&#34; alt=&#34;Grilled Fish&#34;&gt; 值得一提的是，这天已是圣诞节前夕，墨西哥并没有多少“节日氛围”，当然也可能因为我们远离都市，日出日落，潮涌潮息。&lt;/p&gt;
-&lt;h3 id=&#34;cenote&#34;&gt;Cenote&lt;/h3&gt;
-&lt;p&gt;在Tulum的最后一天，主题依旧是“海”和“吃”，不同的是早上先去了洞潜。岩洞开口四五米大，顶上距水面也有三四米，周遭白人都是直接跳进洞里，我水性差，死死扒着绳梯爬了下去，一看真是别有“洞天”。所谓cenote实为无数个地下连通的洞穴被水灌满，先是一股凉意裹挟全身，由于长年没有光照，这股冷气不似秋风的爽气，而是阴阴幽幽，夸张点说就是阴风，随之而来的气味也很特别，湿湿的但不难闻。向四周望去，目光只能触及阳光照亮的一小块区域，再远便是黑洞洞的石穴，隐约可以看见顶上石壁挂着百来只蝙蝠，孤身来这想必有些瘆人。脚再往下探，一触这不见天日的冰水便缩了回来，再伸下去，其实并没有太冷，毕竟是热带的气温，便慢慢把下半身浸入水中，等适应了，跳入水里，才发现这水深不见底，还好我有自知之明，带了游泳圈，看着美国游客往复的跳水-上岸-跳水，乐此不疲。尽管冷的牙齿战栗浑身哆嗦，我们也漂了半个钟头，直到大家都受不了了，三步并两步地爬上洞口，跑回停车场。方才一起的美国游客也跳尽兴了，穿着裤衩，不紧不慢地走出来，骑上自行车，让人看了还以为是从盛夏的加勒比海边晒日光浴回来，悠哉悠哉。旁边的我们几个都当了“团长”，缩成一团，忙不迭擦身子、穿衣服、钻进车里，大败而归。（当时下水没带手机，照片改日再补吧😄）&lt;/p&gt;
-&lt;p&gt;回民宿换洗休息之后，我们又循着美食推荐来到了一家海边咖啡馆，进去便是全画幅的海景，先饱了眼福。咖啡店就建在沙滩上，倚栏而坐，密云上铺蓝天，下引碧波，风声浪声鸟叫声，此时咖啡是风景的陪衬，可有可无，闲坐已是心旷神怡，望洋息心。&lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum-Sea1.jpeg&#34; alt=&#34;sea1&#34;&gt; &lt;img src=&#34;http://allenhsm.github.io/images/Mexico/Tulum-Sea2.jpeg&#34; alt=&#34;sea2&#34;&gt;&lt;/p&gt;
-&lt;p&gt;晚餐入了度假区的陷阱，意大利菜味道中规中矩，价格比Santa Barbara的还贵上几分，不做赘述。（应该离开旅游区再吃饭🤣
-现在想来真是每次出来玩都要吃点教训！&lt;/p&gt;
-&lt;h2 id=&#34;向chichen-itza进发&#34;&gt;向Chichen-Itza进发&lt;/h2&gt;
-&lt;p&gt;至此Tulum之行结束，接下来的计划是Chichen-Itza -&amp;gt; Merida -&amp;gt; CDMX&lt;/p&gt;
-&lt;h2 id=&#34;后记&#34;&gt;后记&lt;/h2&gt;
-&lt;p&gt;写下这些时，我已经回到了地球的另一侧——中国，坐在熟悉的小床上。虽然半年多前才去，很多记忆已经模糊，见闻有限，每个人的体验都是独一无二的，记录下来以供消遣。&lt;/p&gt;
-- http://allenhsm.github.io/posts/journals/mexico/ - This is a customized copyright.</description>
         </item>
     
     
